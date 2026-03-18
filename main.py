@@ -38,3 +38,12 @@ def test_eje_html():
         return {"html": r.text[:5000]}
     except Exception as e:
         return {"error": str(e)}
+
+@app.get("/test_eje_js")
+def test_eje_js():
+    try:
+        url = "https://eje.juscaba.gob.ar/iol-ui/main.6f56d6d428b6db145923.js"
+        r = requests.get(url, timeout=15)
+        return {"js": r.text[:8000]}  # devolvemos los primeros 8000 caracteres
+    except Exception as e:
+        return {"error": str(e)}
