@@ -1,11 +1,8 @@
-
+import requests
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from scraping_pjn import buscar_pjn
-from scraping_eje import buscar_eje
-from scraping_csjn import buscar_csjn
 
-app = FastAPI(title="Backend Judicial Cloud")
+app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,17 +15,16 @@ app.add_middleware(
 def home():
     return {"status": "OK", "mensaje": "Backend Judicial Cloud activo"}
 
-@app.get("/buscar")
-def buscar(apellido: str):
-    pjn = buscar_pjn(apellido)
-    eje = buscar_eje(apellido)
-    csjn = buscar_csjn(apellido)
-    return {
-        "apellido": apellido,
-        "resultados": {
-            "PJN": pjn,
-            "EJE_CABA": eje,
-            "CSJN": csjn
-        },
-        "total": len(pjn) + len(eje) + len(csjn)
-    }
+@app.get("/test_eje")
+def test_eje():
+    try:
+        url = "https://eje.juscaba.gob.ar/iol-ui"
+        r = requests.get(url, timeout=10)
+
+        return {
+            "codigo_http": r.status_code,
+            "longitud_html": len(r.text),
+            "ok": r.status_code == 200
+        }
+    except Exception as e:
+        return {"error": str(e)}
