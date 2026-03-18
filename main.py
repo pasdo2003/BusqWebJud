@@ -47,3 +47,23 @@ def test_eje_js():
         return {"js": r.text[:8000]}  # devolvemos los primeros 8000 caracteres
     except Exception as e:
         return {"error": str(e)}
+
+@app.get("/test_eje_js_range")
+def test_eje_js_range(start: int = 0, length: int = 10000):
+    try:
+        url = "https://eje.juscaba.gob.ar/iol-ui/main.6f56d6d428b6db145923.js"
+        r = requests.get(url, timeout=20)
+        data = r.text
+        
+        end = start + length
+        fragment = data[start:end]
+        
+        return {
+            "start": start,
+            "end": end,
+            "fragment_length": len(fragment),
+            "fragment": fragment
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
